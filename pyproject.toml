@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "primat"
+version = "0.1.0"
+description = "PRIMAT zero-knowledge and MMCI research tooling"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "psutil>=5.9",
+  "scikit-learn>=1.7",
+  "threadpoolctl>=3.5",
+]
+
+[project.optional-dependencies]
+mmci = [
+  "torch>=2.4",
+]
+gpu = [
+  "torch>=2.4",
+  "numba>=0.61",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
